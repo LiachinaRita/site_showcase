@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Витрина материалов по литературному чтению</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f7f7f7;
+    }
+
+    header {
+      background: linear-gradient(90deg, #5e2e91 0%, #c847ff 100%);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Поисковая строка */
+    .search-bar {
+      margin: 20px 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .search-bar input {
+      width: 60%;
+      padding: 12px 15px;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    /* Карточки товаров (как на Wildberries) */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #e3e3e3;
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transform: translateY(-3px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .label {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: linear-gradient(90deg, #ff4b7d 0%, #ff8bd1 100%);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: white;
+      font-weight: bold;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #5e2e91;
+      margin-bottom: 15px;
+      font-size: 17px;
+    }
+
+    .btn {
+      padding: 10px 15px;
+      background: #5e2e91;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 15px;
+      width: 100%;
+    }
+
+    .btn:hover {
+      background: #4b2173;
+    }
+
+    /* Модальное окно */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: white;
+      max-width: 700px;
+      width: 100%;
+      border-radius: 12px;
+      padding: 20px;
+      position: relative;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 28px;
+      font-weight: bold;
+      color: #5e2e91;
+      cursor: pointer;
+      z-index: 9999;
+    }
+
+    /* Карусель */
+    .carousel {
+      position: relative;
+      width: 100%;
+      height: 350px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      border-radius: 10px;
+    }
+
+    .carousel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .carousel-controls {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+    }
+
+    .carousel-controls button {
+      background: rgba(0,0,0,0.5);
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 50%;
+    }
+
+    footer {
+      background: #2f2f2f;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      margin-top: 40px;
+      font-size: 14px;
+    }
+
+    footer a {
+      color: #cbb0ff;
+      margin: 0 10px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Материалы по литературному чтению от Лячиной Маргариты</h1>
+  <p>Рабочие листы, интерактивные презентации, шаблоны уроков</p>
+</header>
+
+<div class="container">
+  <h2>Каталог</h2>
+
+  <!-- Поисковая строка -->
+  <div class="search-bar">
+    <input type="text" id="search" placeholder="Поиск товаров..." onkeyup="searchItems()" />
+  </div>
+
+  <!-- Сортировка -->
+  <div style="margin: 20px 0; display:flex; justify-content:flex-end;">
+    <select id="sort" onchange="sortItems()" style="padding:10px; border-radius:8px; border:1px solid #ccc; font-size:15px;">
+      <option value="default">Сортировка</option>
+      <option value="price_asc">По цене (дешевые)</option>
+      <option value="price_desc">По цене (дорогие)</option>
+      <option value="popular">По популярности</option>
+    </select>
+  </div>
+
+  <div class="cards">
+
+    <!-- КАРТОЧКА ТОВАРА №1 -->
+    <div class="card">
+      <span class="label">ХИТ</span>
+      <img src="https://i.postimg.cc/Pr17qZfJ/0009e4ae_78eaa4a8_771x771.png" alt="Рабочие листы" /> <!-- Замените на изображение товара -->
+      <div class="card-content">
+        <h3>Рабочие листы к произведениям</h3>
+        <p>Набор проработанных заданий для учеников начальной школы.</p>
+        <div class="price">Цена: 300 ₽</div>
+        <button class="btn" onclick="openModal(0)">Купить</button>
+      </div>
+    </div>
+
+    <!-- КАРТОЧКА ТОВАРА №2 -->
+    <div class="card">
+      <span class="label">ХИТ</span>
+      <img src="https://i.postimg.cc/vH5Km98W/0025780a_87b5da49_771x771.jpg" alt="Презентации Genially" />
+      <div class="card-content">
+        <h3>Интерактивные презентации Genially</h3>
+        <p>Полные визуально-насыщенные презентации для уроков.</p>
+        <div class="price">Цена: 500 ₽</div>
+        <button class="btn" onclick="openModal(1)">Купить</button>
+      </div>
+    </div>
+
+    <!-- КАРТОЧКА ТОВАРА №3 -->
+    <div class="card">
+      <span class="label">ХИТ</span>
+      <img src="https://i.postimg.cc/MK1LGRZt/bbcc3086b27540991386086395c80985.jpg" alt="Шаблоны уроков" />
+      <div class="card-content">
+        <h3>Шаблоны уроков (Miro, Holst)</h3>
+        <p>Готовые интерактивные шаблоны для проведения уроков.</p>
+        <div class="price">Цена: 600 ₽</div>
+        <button class="btn" onclick="openModal(2)">Купить</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+
+    <!-- Карусель -->
+    <div class="carousel">
+      <img id="carousel-img" src="" alt="" />
+      <div class="carousel-controls">
+        <button onclick="prevImg()">&#9664;</button>
+        <button onclick="nextImg()">&#9654;</button>
+      </div>
+    </div>
+
+    <h3 id="modal-title"></h3>
+    <p id="modal-desc"></p>
+    <div class="price" id="modal-price"></div>
+    <button class="btn" id="modal-buy">Купить</button>
+  </div>
+</div>
+
+<footer>
+  <p>
+    <a href="#">Договор-оферта</a> |
+    <a href="#">Политика конфиденциальности</a> |
+    <a href="#">Согласие на обработку персональных данных</a> |
+    <a href="#">Пользовательское соглашение</a>
+  </p>
+</footer>
+
+<script>
+  // ----------------------------
+  // ДАННЫЕ ТОВАРОВ (редактируйте здесь)
+  // ----------------------------
+  // Функция поиска товаров
+  function searchItems() {
+    const query = document.getElementById('search').value.toLowerCase();
+    document.querySelectorAll('.card').forEach(card => {
+      const title = card.querySelector('h3').textContent.toLowerCase();
+      card.style.display = title.includes(query) ? 'flex' : 'none';
+    });
+  }
+
+  // Сортировка карточек
+  function sortItems() {
+    const sortType = document.getElementById('sort').value;
+    const cardsContainer = document.querySelector('.cards');
+    const cards = Array.from(cardsContainer.children);
+
+    const getPrice = card => parseInt(card.querySelector('.price').textContent.replace(/[^0-9]/g, ''));
+
+    if (sortType === 'price_asc') cards.sort((a,b) => getPrice(a) - getPrice(b));
+    if (sortType === 'price_desc') cards.sort((a,b) => getPrice(b) - getPrice(a));
+    if (sortType === 'popular') cards.sort(() => Math.random() - 0.5);
+
+    cards.forEach(card => cardsContainer.appendChild(card));
+  }
+
+  const items = [
+    {
+      title: "Рабочие листы к произведениям",
+      desc: "Подробный набор рабочих листов к урокам литературного чтения.",
+      price: "300 ₽",
+      images: ["https://i.postimg.cc/sD5L2Sf7/0007747e_74374708_771x771.png", "https://i.postimg.cc/Pr17qZfJ/0009e4ae_78eaa4a8_771x771.png", "https://i.postimg.cc/XNRh3xWq/000d80f9_0fa70746_771x771.png"]
+    },
+    {
+      title: "Интерактивные презентации Genially",
+      desc: "Красочные интерактивные презентации для проведения уроков.",
+      price: "500 ₽",
+      images: ["https://i.postimg.cc/VLXhNMs5/030c3e7f_a560d138_771x771.jpg", "https://i.postimg.cc/Wb0y4rp0/8887e8988e3d3022a90c6a3b861ec032.jpg", "https://i.postimg.cc/7YSRL7Pn/908802a564950d18065d5c9a7bf711d9.jpg"]
+    },
+    {
+      title: "Шаблоны уроков (Miro, Holst)",
+      desc: "Готовые интерактивные шаблоны: структурированные, логичные и удобные.",
+      price: "600 ₽",
+      images: ["https://i.postimg.cc/MK1LGRZD/b13f305d33f2087cba033b13d6038005.jpg", "https://i.postimg.cc/7YSRL7PB/f60104dc8216037fb84ab6f8cda523bd.jpg", "https://i.postimg.cc/KvtWYLcW/fda6d8e2989b40ff23ae5c6d009c80a6.jpg"]
+    }
+  ];
+
+  let currentItem = 0;
+  let currentImgIndex = 0;
+
+  function openModal(index) {
+    currentItem = index;
+    currentImgIndex = 0;
+
+    document.getElementById("modal-title").textContent = items[index].title;
+    document.getElementById("modal-desc").textContent = items[index].desc;
+    document.getElementById("modal-price").textContent = "Цена: " + items[index].price;
+    document.getElementById("carousel-img").src = items[index].images[0];
+
+    // Здесь можно добавить ссылку на покупку
+    document.getElementById("modal-buy").onclick = function() {
+      window.location.href = "https://yoomoney.ru/to/4100118323794956"; // ← Вставьте вашу ссылку
+    };
+
+    document.getElementById("modal").style.display = "flex";
+  }
+
+  function closeModal() {
+    document.getElementById("modal").style.display = "none";
+  }
+
+  function nextImg() {
+    currentImgIndex = (currentImgIndex + 1) % items[currentItem].images.length;
+    document.getElementById("carousel-img").src = items[currentItem].images[currentImgIndex];
+  }
+
+  function prevImg() {
+    currentImgIndex = (currentImgIndex - 1 + items[currentItem].images.length) % items[currentItem].images.length;
+    document.getElementById("carousel-img").src = items[currentItem].images[currentImgIndex];
+  }
+</script>
+
+</body>
+</html>
